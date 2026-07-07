@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Resizer and Compressor | Indian Modassir</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* --- Gemini Code Assist: Styles for enhanced image preview --- */
+      .preview {
+        width: 100%;
+        max-width: 750px; /* Increase max-width to make the container wider */
+        min-height: 350px; /* Ensures the container has a good default height */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 1rem; /* Adds space between preview and upload button */
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+      }
+      .preview img {
+        max-width: 100%;
+        max-height: 50vh; /* Limits image height to 50% of the viewport height */
+        object-fit: contain; /* Ensures the image scales properly without being cropped */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <h1>Image Resizer and Compressor</h1>
+      <div class="preview-section">
+        <div class="preview"></div>
+        <div class="crop-actions" hidden>
+          <button id="apply-crop" class="btn-secondry">
+            <i class="bx bx-crop"></i>Apply Crop
+          </button>
+          <button id="cancel-crop" class="btn-secondry">
+            <i class="bx bx-x"></i>Skip Crop
+          </button>
+        </div>
+        <label for="filepicker">
+          <input type="file" id="filepicker" accept="image/*" hidden />
+          <button id="upload" class="btn-primary">
+            <i class="bx bx-cloud-upload"></i>Upload Image
+          </button>
+        </label>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="compress">
+        <div class="label"><i class="bx bx-collapse-alt"></i>Compress</div>
+        <div class="lossless-option">
+          <input type="checkbox" id="lossless-checkbox" />
+          <label for="lossless-checkbox">Enable Lossless Compression</label>
+        </div>
+
+        <div class="quality-type">
+          <span>Low</span><span>Medium</span><span>High</span>
+        </div>
+        <input
+          type="range"
+          id="compressor"
+          min="0"
+          max="1"
+          value="1"
+          step="0.1"
+        />
+        <div class="info-wrap">
+          <div class="group">
+            <div>Quality Level</div>
+            <div class="quality-level">100%</div>
+          </div>
+          <div class="group">
+            <div>Original Size</div>
+            <div class="original-size">N/A</div>
+          </div>
+          <div class="group">
+            <div>Current Size</div>
+            <div class="cur-size">N/A</div>
+          </div>
+          <div class="group">
+            <div>Compressed Size</div>
+            <div class="compressed-size">N/A</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-size-section">
+        <div class="label"><i class="bx bx-target-lock"></i>Target Size</div>
+        <div class="group">
+          <input
+            type="number"
+            id="target-size-input"
+            min="1"
+            placeholder="e.g., 500"
+          />
+          <select id="target-size-unit">
+            <option value="kb">KB</option>
+            <option value="mb">MB</option>
+          </select>
+        </div>
+        <button id="compress-to-size" class="btn-secondry">
+          Apply Target Size
+        </button>
+      </div>
+
+      <div class="resize">
+        <div class="label"><i class="bx bx-expand-alt"></i>Resize (px)</div>
+        <div class="group">
+          <div class="wrap">
+            <div>Width</div>
+            <input type="number" id="width" min="1" />
+          </div>
+          <div class="wrap middle">
+            <input type="checkbox" id="ratio" checked hidden />
+            <label for="ratio" class="unlock"
+              ><i class="bx bxs-lock-open"></i
+            ></label>
+            <label for="ratio" class="lock"><i class="bx bxs-lock"></i></label>
+          </div>
+          <div class="wrap">
+            <div>Height</div>
+            <input type="number" id="height" min="1" />
+          </div>
+        </div>
+        <div class="info-wrap">
+          <div class="group">
+            <div>Original Dimension</div>
+            <div class="original-dimension">N/A</div>
+          </div>
+          <div class="group">
+            <div>Resized Dimension</div>
+            <div class="resized-dimension">N/A</div>
+          </div>
+        </div>
+        <div class="resize-actions">
+          <button id="recrop" class="btn-secondry" hidden>
+            <i class="bx bx-crop-alt"></i>Re-crop
+          </button>
+          <button id="passport-size" class="btn-secondry">Passport Size</button>
+          <button id="enhance-4k" class="btn-secondry">Enhance to 4K</button>
+          <button id="reset" class="btn-secondry">Reset Dimension</button>
+        </div>
+      </div>
+
+      <div class="download-container">
+        <div class="group">
+          <div>Download As</div>
+          <select id="download-format">
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG</option>
+            <option value="application/pdf">PDF</option>
+          </select>
+        </div>
+        <button id="download" class="btn-primary">
+          <i class="bx bxs-download"></i>Download Image
+        </button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
